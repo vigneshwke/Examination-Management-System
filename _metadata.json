@@ -1,0 +1,37 @@
+{
+  "hash": "4aaf13db",
+  "configHash": "e3b0e499",
+  "lockfileHash": "75be56f1",
+  "browserHash": "87bc087a",
+  "optimized": {
+    "chart.js/auto": {
+      "src": "../../chart.js/auto/auto.js",
+      "file": "chart__js_auto.js",
+      "fileHash": "143c30cd",
+      "needsInterop": false
+    },
+    "jspdf": {
+      "src": "../../jspdf/dist/jspdf.es.min.js",
+      "file": "jspdf.js",
+      "fileHash": "ff3bede3",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "html2canvas.esm-HCSRYRV7": {
+      "file": "html2canvas__esm-HCSRYRV7.js"
+    },
+    "purify.es-EALQIGK4": {
+      "file": "purify__es-EALQIGK4.js"
+    },
+    "index.es-D3VZHZMI": {
+      "file": "index__es-D3VZHZMI.js"
+    },
+    "chunk-D7ZASVPN": {
+      "file": "chunk-D7ZASVPN.js"
+    },
+    "chunk-EQCVQC35": {
+      "file": "chunk-EQCVQC35.js"
+    }
+  }
+}

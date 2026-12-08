@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Answer Sheets – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Answer Sheet Management</h1>
+            <p>Review submitted answer scripts, compare against answer keys, and evaluate descriptive responses.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="asSearch" class="form-control" placeholder="Search by student name or register no..." />
+          </div>
+          <select id="asFilterSubject" class="form-control"><option value="">All Subjects</option></select>
+          <select id="asFilterExam" class="form-control"><option value="">All Examinations</option></select>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Answer Sheet ID</th>
+                  <th>Student</th>
+                  <th>Examination</th>
+                  <th>Subject</th>
+                  <th>Submission Date</th>
+                  <th>Marks Obtained</th>
+                  <th>Evaluation Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="answerSheetsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Evaluate Answer Sheet Modal -->
+  <div class="modal-backdrop" id="evalModalBackdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="evalModalTitle">Evaluate Answer Sheet</h3>
+        <button class="btn-icon" id="closeEvalModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="evalForm">
+        <div class="modal-body" id="evalModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelEvalModal">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Evaluation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="../js/answer-sheets.js"></script>
+</body>
+</html>

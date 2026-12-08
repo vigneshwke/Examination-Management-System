@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Examination – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/exam.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="exam-demo-banner">
+          <i class="fa-solid fa-flask"></i>
+          <span>SIMULATED DEMONSTRATION ENVIRONMENT: This online examination engine runs entirely in your browser using JavaScript with auto-save and automatic timer submission.</span>
+        </div>
+
+        <!-- Step 1: Exam Login & Instructions -->
+        <section id="examLobbySection" class="card" style="max-width:740px; margin:0 auto;">
+          <div class="card-header">
+            <div class="card-title"><i class="fa-solid fa-laptop-code text-primary"></i> Online Examination Portal</div>
+          </div>
+          <div class="card-body">
+            <form id="examStartForm" class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Student Register Number <span class="req">*</span></label>
+                <input type="text" id="oeRegNo" class="form-control" value="23CS101" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Select Assessment <span class="req">*</span></label>
+                <select id="oeExamSelect" class="form-control" required></select>
+              </div>
+              <div class="form-group full-width" style="background:var(--surface-alt); padding:16px; border-radius:8px;">
+                <h4 style="margin-bottom:8px;">Examination Instructions</h4>
+                <ul style="margin-left:18px; color:var(--text-muted); line-height:1.7;">
+                  <li>Total Questions: <strong>20 Multiple-Choice Questions</strong> (Programming, DBMS, OS, Web Tech).</li>
+                  <li>Total Marks: <strong>100</strong> (5 marks per correct answer, no negative marking).</li>
+                  <li>Duration: <strong>15 Minutes</strong> (Simulated countdown timer).</li>
+                  <li>Answers are auto-saved in your browser. The exam submits automatically when time expires.</li>
+                </ul>
+              </div>
+              <div class="form-group full-width" style="flex-direction:row; justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start Examination</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Step 2: Active Exam Interface -->
+        <section id="examActiveSection" style="display:none;">
+          <div class="page-header">
+            <div class="page-title">
+              <h1 id="oeActiveTitle">Online Assessment</h1>
+              <p id="oeActiveMeta">Candidate: 23CS101</p>
+            </div>
+            <div class="page-actions">
+              <div class="exam-timer-pill" id="oeTimerPill"><i class="fa-solid fa-clock"></i> <span id="oeTimerText">15:00</span></div>
+              <button class="btn btn-danger" id="oeManualSubmitBtn"><i class="fa-solid fa-paper-plane"></i> Submit Exam</button>
+            </div>
+          </div>
+
+          <div class="exam-workspace">
+            <div class="card">
+              <div class="card-header">
+                <span class="fw-700" id="oeQuestionCounter">Question 1 of 20</span>
+                <span class="badge badge-info" id="oeQuestionTopic">Programming</span>
+              </div>
+              <div class="card-body">
+                <h3 id="oeQuestionText" style="margin-bottom:18px; font-size:17px;"></h3>
+                <div id="oeOptionsContainer"></div>
+
+                <div style="display:flex; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap;">
+                  <div class="flex gap-2">
+                    <button class="btn btn-secondary" id="oePrevBtn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-warning" id="oeReviewBtn"><i class="fa-solid fa-bookmark"></i> Mark for Review</button>
+                    <button class="btn btn-secondary" id="oeClearBtn">Clear</button>
+                  </div>
+                  <button class="btn btn-primary" id="oeNextBtn">Save &amp; Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Question Palette</div>
+              </div>
+              <div class="card-body">
+                <div class="palette-grid" id="oePaletteGrid"></div>
+                <div class="palette-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--surface-alt); border:1px solid var(--border);"></span> Not Visited</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--success);"></span> Answered</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--danger);"></span> Not Answered</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> Marked Review</div>
+                  <div class="legend-item"><span class="legend-dot" style="background:var(--warning);"></span> Ans + Review</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Exam Result Summary -->
+        <section id="examResultSection" class="card" style="display:none; max-width:720px; margin:0 auto;">
+          <div class="card-header">
+            <div class="card-title"><i class="fa-solid fa-square-poll-vertical text-primary"></i> Examination Result Summary</div>
+          </div>
+          <div class="card-body" id="oeResultBody"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="oeConfirmModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Confirm Submission</h3>
+        <button class="btn-icon" id="closeOeConfirm"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="oeConfirmBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelOeConfirm">Continue Exam</button>
+        <button class="btn btn-primary" id="confirmOeSubmit">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/online-exam.js"></script>
+</body>
+</html>

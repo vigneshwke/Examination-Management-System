@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subjects – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Subject Management</h1>
+            <p>Manage engineering subjects, credits, syllabus descriptions, and internal/external exam patterns.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary" id="addSubjectBtn"><i class="fa-solid fa-plus"></i> Add Subject</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="subjectSearch" class="form-control" placeholder="Search by subject code, name, or faculty..." />
+          </div>
+          <select id="filterSubjectDept" class="form-control">
+            <option value="">All Departments</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="AI & Data Science">AI &amp; Data Science</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Subject Name</th>
+                  <th>Department</th>
+                  <th>Sem / Credits</th>
+                  <th>Faculty</th>
+                  <th>Marks (Int / Ext / Pass)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subjectsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Subject Modal -->
+  <div class="modal-backdrop" id="subjectModalBackdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="subjectModalTitle">Add Subject</h3>
+        <button class="btn-icon" id="closeSubjectModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="subjectForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Subject Code <span class="req">*</span></label>
+              <input type="text" id="subjCode" class="form-control" placeholder="e.g. CS301" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject Name <span class="req">*</span></label>
+              <input type="text" id="subjName" class="form-control" placeholder="e.g. Data Structures" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department <span class="req">*</span></label>
+              <select id="subjDept" class="form-control" required>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="AI & Data Science">AI &amp; Data Science</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Semester <span class="req">*</span></label>
+              <select id="subjSem" class="form-control" required>
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Credits <span class="req">*</span></label>
+              <input type="number" id="subjCredits" class="form-control" min="1" max="6" value="4" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Faculty Name <span class="req">*</span></label>
+              <input type="text" id="subjFaculty" class="form-control" placeholder="e.g. Dr. R. Senthil Kumar" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Internal Marks <span class="req">*</span></label>
+              <input type="number" id="subjInternal" class="form-control" min="0" max="50" value="25" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">External Marks <span class="req">*</span></label>
+              <input type="number" id="subjExternal" class="form-control" min="10" max="150" value="75" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Passing Marks <span class="req">*</span></label>
+              <input type="number" id="subjPass" class="form-control" min="5" max="100" value="40" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Exam Pattern</label>
+              <input type="text" id="subjPattern" class="form-control" value="Part A: 10x2=20, Part B: 5x11=55" />
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Syllabus Description <span class="req">*</span></label>
+              <textarea id="subjSyllabus" class="form-control" rows="3" required></textarea>
+            </div>
+          </div>
+          <div id="subjectFormError" class="form-error mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelSubjectModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subject Details Modal -->
+  <div class="modal-backdrop" id="subjectDetailsBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailSubjTitle">Subject Details</h3>
+        <button class="btn-icon" id="closeSubjectDetails"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="subjectDetailsBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/subjects.js"></script>
+</body>
+</html>

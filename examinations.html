@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examinations – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Examination Scheduling</h1>
+            <p>Manage exam timetables, prevent hall conflicts, and switch between table and calendar views.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="toggleViewBtn"><i class="fa-solid fa-calendar"></i> Calendar View</button>
+            <button class="btn btn-secondary" id="sendReminderBtn"><i class="fa-solid fa-envelope"></i> Send Reminders</button>
+            <button class="btn btn-primary" id="addExamBtn"><i class="fa-solid fa-plus"></i> Schedule Exam</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="examSearch" class="form-control" placeholder="Search by Exam ID, name, subject, or hall..." />
+          </div>
+          <select id="filterExamType" class="form-control">
+            <option value="">All Exam Types</option>
+            <option value="Mid-Term Examination">Mid-Term Examination</option>
+            <option value="Final Examination">Final Examination</option>
+            <option value="Practical Examination">Practical Examination</option>
+            <option value="Online Examination">Online Examination</option>
+            <option value="Quiz/Test">Quiz/Test</option>
+          </select>
+          <select id="filterExamStatus" class="form-control">
+            <option value="">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Results Pending">Results Pending</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <input type="date" id="filterExamDate" class="form-control" />
+          <button class="btn btn-secondary btn-sm" id="resetExamFilters">Reset</button>
+        </div>
+
+        <!-- Table View -->
+        <div class="card" id="examTableCard">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Exam ID</th>
+                  <th>Examination &amp; Subject</th>
+                  <th>Dept / Sem</th>
+                  <th>Type</th>
+                  <th>Date &amp; Time</th>
+                  <th>Marks (Pass)</th>
+                  <th>Hall</th>
+                  <th>Status</th>
+                  <th class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="examsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Calendar Timetable View -->
+        <div class="card" id="examCalendarCard" style="display:none;">
+          <div class="card-header">
+            <div class="card-title"><i class="fa-solid fa-calendar-days text-primary"></i> <span id="calendarMonthLabel">December 2026</span></div>
+            <div class="flex gap-2">
+              <button class="btn btn-secondary btn-sm" id="prevMonthBtn"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="btn btn-secondary btn-sm" id="nextMonthBtn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Exam Modal -->
+  <div class="modal-backdrop" id="examModalBackdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="examModalTitle">Schedule New Examination</h3>
+        <button class="btn-icon" id="closeExamModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="examForm">
+        <div class="modal-body">
+          <div class="mb-3" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="text-muted" style="font-size:12px; font-weight:600;">Templates:</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-template="final">Final Exam (3h)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-template="mid">Mid-Term (90m)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-template="online">Online Test (60m)</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Exam ID <span class="req">*</span></label>
+              <input type="text" id="examId" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Examination Name <span class="req">*</span></label>
+              <input type="text" id="examName" class="form-control" placeholder="e.g. End Semester Examination – Dec 2026" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject <span class="req">*</span></label>
+              <select id="examSubject" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department <span class="req">*</span></label>
+              <select id="examDept" class="form-control" required>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="AI & Data Science">AI &amp; Data Science</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Semester <span class="req">*</span></label>
+              <select id="examSem" class="form-control" required>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Exam Type <span class="req">*</span></label>
+              <select id="examType" class="form-control" required>
+                <option value="Mid-Term Examination">Mid-Term Examination</option>
+                <option value="Final Examination">Final Examination</option>
+                <option value="Practical Examination">Practical Examination</option>
+                <option value="Online Examination">Online Examination</option>
+                <option value="Quiz/Test">Quiz/Test</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Exam Date <span class="req">*</span></label>
+              <input type="date" id="examDate" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Examination Hall <span class="req">*</span></label>
+              <select id="examHall" class="form-control" required>
+                <option value="Main Auditorium - Hall A">Main Auditorium - Hall A</option>
+                <option value="Block A - Room 102">Block A - Room 102</option>
+                <option value="Block B - Room 204">Block B - Room 204</option>
+                <option value="CS Lab - 1">CS Lab - 1</option>
+                <option value="Java Lab - 2">Java Lab - 2</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Start Time <span class="req">*</span></label>
+              <input type="time" id="examStart" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">End Time <span class="req">*</span></label>
+              <input type="time" id="examEnd" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Marks <span class="req">*</span></label>
+              <input type="number" id="examTotalMarks" class="form-control" min="10" max="200" value="100" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Passing Marks <span class="req">*</span></label>
+              <input type="number" id="examPassMarks" class="form-control" min="5" max="150" value="40" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status <span class="req">*</span></label>
+              <select id="examStatus" class="form-control" required>
+                <option value="Scheduled">Scheduled</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Results Pending">Results Pending</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div id="examFormError" class="form-error mt-2"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelExamModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Examination</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="../js/examinations.js"></script>
+</body>
+</html>

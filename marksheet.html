@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marksheet – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/exam.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-header no-print">
+          <div class="page-title">
+            <h1>Student Marksheet</h1>
+            <p>Search by register number to generate, print, or download official academic marksheets.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="printMarksheetBtn"><i class="fa-solid fa-print"></i> Print Marksheet</button>
+            <button class="btn btn-primary" id="downloadMarksheetPdfBtn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+          </div>
+        </div>
+
+        <div class="filter-bar no-print">
+          <div class="form-group" style="flex:1; min-width:220px;">
+            <label class="form-label">Register Number</label>
+            <input type="text" id="msRegSearch" class="form-control" placeholder="e.g. 23CS101" list="msStudentList" />
+            <datalist id="msStudentList"></datalist>
+          </div>
+          <div class="form-group" style="flex:1; min-width:220px;">
+            <label class="form-label">Examination</label>
+            <select id="msExamSelect" class="form-control">
+              <option value="">All Published Examinations</option>
+            </select>
+          </div>
+          <div class="form-group" style="align-self:flex-end;">
+            <button class="btn btn-primary" id="viewMarksheetBtn"><i class="fa-solid fa-award"></i> View Marksheet</button>
+          </div>
+        </div>
+
+        <div id="marksheetPreviewArea"></div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/marksheet.js"></script>
+</body>
+</html>

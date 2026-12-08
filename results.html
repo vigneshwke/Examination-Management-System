@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result Processing – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1>Result Processing &amp; Merit List</h1>
+            <p>Calculate grades, configure passing marks, publish results, and generate merit lists.</p>
+          </div>
+          <div class="page-actions" id="resultActions">
+            <button class="btn btn-secondary" id="meritListBtn"><i class="fa-solid fa-trophy"></i> Merit List</button>
+            <button class="btn btn-success" id="publishAllBtn"><i class="fa-solid fa-bullhorn"></i> Publish Pending</button>
+            <button class="btn btn-primary" id="addResultBtn"><i class="fa-solid fa-plus"></i> Process Result</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="resSearch" class="form-control" placeholder="Search by student name or register no..." />
+          </div>
+          <select id="resFilterSubject" class="form-control"><option value="">All Subjects</option></select>
+          <select id="resFilterDept" class="form-control">
+            <option value="">All Departments</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="AI & Data Science">AI &amp; Data Science</option>
+          </select>
+          <div class="flex items-center gap-2" id="passConfigBox">
+            <label class="form-label" style="white-space:nowrap;">Pass Marks:</label>
+            <input type="number" id="passThresholdInput" class="form-control" style="width:76px;" min="20" max="80" value="40" />
+            <button class="btn btn-secondary btn-sm" id="applyPassBtn">Recalculate</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Register No</th>
+                  <th>Subject</th>
+                  <th>Total Marks</th>
+                  <th>Obtained</th>
+                  <th>Percentage</th>
+                  <th>Grade</th>
+                  <th>Status</th>
+                  <th>Published</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Process Result Modal -->
+  <div class="modal-backdrop" id="resultModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Process Student Result</h3>
+        <button class="btn-icon" id="closeResultModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="resultForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Student <span class="req">*</span></label>
+              <select id="resStudent" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject <span class="req">*</span></label>
+              <select id="resSubject" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Examination <span class="req">*</span></label>
+              <select id="resExam" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Internal Marks (Max 25)</label>
+              <input type="number" id="resInternal" class="form-control" min="0" max="25" value="20" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">External Marks (Max 75)</label>
+              <input type="number" id="resExternal" class="form-control" min="0" max="75" value="58" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Publish Immediately?</label>
+              <select id="resPublish" class="form-control">
+                <option value="true">Yes, Publish</option>
+                <option value="false">No, Keep Pending</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelResultModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Calculate &amp; Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Merit List Modal -->
+  <div class="modal-backdrop" id="meritModalBackdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-trophy text-primary"></i> Institution Merit List</h3>
+        <button class="btn-icon" id="closeMeritModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="meritModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/results.js"></script>
+</body>
+</html>

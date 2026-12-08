@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="pageLoader" class="page-loader"><div class="spinner"></div></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+
+    <div class="main-wrapper">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title">
+            <h1 id="dashboardGreeting">Examination Dashboard</h1>
+            <p id="dashboardSubtitle">Real-time overview of examinations, student performance, and published results.</p>
+          </div>
+          <div class="page-actions" id="dashboardQuickActions"></div>
+        </div>
+
+        <!-- 6 Dynamic Statistics Cards -->
+        <section class="stats-grid" id="dashboardStats"></section>
+
+        <!-- Interactive Charts -->
+        <section class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-chart-column text-primary"></i> Examination Statistics by Status</div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container"><canvas id="examStatsChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-chart-line text-primary"></i> Student Performance Trend</div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container"><canvas id="studentPerfChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-book-open text-primary"></i> Subject-Wise Average Score</div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container"><canvas id="subjectPerfChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-chart-pie text-primary"></i> Pass vs Fail Distribution</div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container"><canvas id="passFailChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upcoming Exams & Top Performing Students -->
+        <section class="dashboard-bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-calendar-days text-primary"></i> Upcoming Examination Schedule</div>
+              <a href="examinations.html" class="btn btn-sm btn-secondary">View All</a>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Date &amp; Time</th>
+                    <th>Hall</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="upcomingExamsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-trophy text-primary"></i> Top-Performing Students</div>
+              <a href="results.html" class="btn btn-sm btn-secondary">Merit List</a>
+            </div>
+            <div class="card-body" id="topStudentsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+        </section>
+
+        <!-- Recent Results & Recent Activities -->
+        <section class="dashboard-bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-square-poll-vertical text-primary"></i> Recent Results</div>
+              <a href="results.html" class="btn btn-sm btn-secondary">All Results</a>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Grade</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentResultsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i class="fa-solid fa-clock-rotate-left text-primary"></i> Recent Activities</div>
+            </div>
+            <div class="card-body" id="recentActivitiesList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – ExamPro</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-hJiTUlDg.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script type="module" crossorigin src="./assets/app-BZRipta9.js"></script>
+  <script type="module" crossorigin src="./assets/auth-C2tcbHiC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app-MEMK0n8U.css">
+  <link rel="stylesheet" crossorigin href="./assets/responsive-CMFWWA_X.css">
+</head>
+<body>
+  <div class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-hero-brand">
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%20width='64'%20height='64'%3e%3cdefs%3e%3clinearGradient%20id='epGrad'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3e%3cstop%20offset='0%25'%20stop-color='%23DC2626'/%3e%3cstop%20offset='100%25'%20stop-color='%23991B1B'/%3e%3c/linearGradient%3e%3c/defs%3e%3crect%20width='64'%20height='64'%20rx='14'%20fill='url(%23epGrad)'/%3e%3cpath%20d='M32%2014L12%2024l20%2010%2020-10-20-10z'%20fill='%23FFFFFF'/%3e%3cpath%20d='M18%2029v12c0%204.4%206.3%208%2014%208s14-3.6%2014-8V29l-14%207-14-7z'%20fill='%23FEE2E2'%20opacity='0.92'/%3e%3crect%20x='49'%20y='25'%20width='3'%20height='16'%20rx='1.5'%20fill='%23FFFFFF'/%3e%3ccircle%20cx='50.5'%20cy='43'%20r='2.5'%20fill='%23FFFFFF'/%3e%3c/svg%3e" alt="ExamPro Logo" />
+        <div>
+          <h2 style="color:#fff; font-size:20px;">ExamPro</h2>
+          <span style="color:#CBD5E1; font-size:12px;">Data Alcott Systems • WD-COL-003</span>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>Smart Examination &amp; Results Management</h1>
+        <p>A unified academic assessment platform for scheduling exams, generating hall tickets, conducting online assessments, evaluating answer sheets, and publishing verified marksheets.</p>
+        <div class="auth-features">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-calendar-check text-primary"></i>
+            <span>Automated Exam Scheduling &amp; Hall Conflict Detection</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-laptop-code text-primary"></i>
+            <span>Interactive Simulated Online Examination Engine</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-file-pdf text-primary"></i>
+            <span>Instant PDF Hall Tickets, Marksheets &amp; Analytics</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:12px; color:#94A3B8;">
+        &copy; 2026 Data Alcott Institute of Technology. Frontend Simulation Environment.
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div style="margin-bottom:22px;">
+          <h2 style="font-size:22px; margin-bottom:4px;">Welcome to ExamPro</h2>
+          <p class="text-muted">Sign in with your role to access the examination portal</p>
+        </div>
+
+        <form id="loginForm" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="form-group">
+            <label class="form-label" for="loginRole">User Role <span class="req">*</span></label>
+            <select id="loginRole" class="form-control" required>
+              <option value="admin">Administrator</option>
+              <option value="faculty">Faculty</option>
+              <option value="student">Student</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="e.g. admin@exampro.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <div class="password-field">
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required />
+              <button type="button" class="password-toggle" data-target="loginPassword" aria-label="Toggle Password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="loginError" class="form-error"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+          </button>
+        </form>
+
+        <div class="demo-accounts-box">
+          <div style="font-size:12px; font-weight:600; color:var(--text-muted);">Quick-Fill Demo Accounts:</div>
+          <div class="demo-btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="admin">Admin</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="faculty">Faculty</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="student">Student</button>
+          </div>
+        </div>
+
+        <p class="text-muted" style="text-align:center; margin-top:18px; font-size:13px;">
+          Don't have an account? <a href="./register.html" class="text-primary fw-600">Create Account</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
